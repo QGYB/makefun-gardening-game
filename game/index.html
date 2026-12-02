@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emberbrook Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./garden.css">
+</head>
+<body>
+  <main class="garden">
+    <header class="mast">
+      <div class="brand"><span class="seal" aria-hidden="true">✿</span><div><span class="eyebrow">THE HILLSIDE ALMANAC</span><h1>Emberbrook Garden</h1></div></div>
+      <div class="stats">
+        <div><span>COINS</span><strong id="coins">18</strong></div>
+        <div><span>WATER</span><strong id="water">6 / 6</strong></div>
+        <div><span>SCORE</span><strong id="score">18</strong></div>
+      </div>
+      <button id="mute" aria-label="Mute audio">Sound on <kbd>M</kbd></button>
+    </header>
+    <section class="calendar" aria-label="Season calendar">
+      <div><span class="eyebrow">SEASON CALENDAR</span><h2 id="season"></h2></div>
+      <div id="dates"></div>
+      <div id="next"></div>
+    </section>
+    <div class="workspace">
+      <section class="field">
+        <canvas id="garden" width="1760" height="1000" tabindex="0" aria-label="Garden plots. Use arrow keys to choose a plot and Enter to use the current tool."></canvas>
+        <div class="field-label"><span class="eyebrow">THE TERRACES</span><span>◆ Ripe <b>·</b> <i>●</i> Soil moisture</span></div>
+        <button id="well">Refill at well <small id="fill-price"></small></button>
+        <div id="overlay" class="overlay" hidden>
+          <section class="card" aria-labelledby="overlay-title">
+            <span id="overlay-kicker" class="eyebrow"></span>
+            <h2 id="overlay-title"></h2>
+            <div id="overlay-copy"></div>
+            <button id="primary"></button>
+          </section>
+        </div>
+      </section>
+      <aside class="shelf">
+        <section class="seeds">
+          <div class="section-head"><h2>Seed shelf</h2><span class="eyebrow">SELECT / BUY</span></div>
+          <div id="seeds"></div>
+        </section>
+        <section class="basket">
+          <div class="section-head"><h2>Harvest basket</h2><span class="eyebrow">MARKET</span></div>
+          <div id="basket"></div>
+          <button id="sell"></button>
+        </section>
+      </aside>
+    </div>
+    <footer class="footer">
+      <div id="tools" aria-label="Garden tools"></div>
+      <div class="journal"><span id="journal-label" class="eyebrow">FIELD NOTES</span><p id="status" role="status"></p></div>
+      <button id="end-day">End Day <kbd>Space</kbd></button>
+    </footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

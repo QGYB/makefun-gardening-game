@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --ink: #fae7c7;
+  --faint: #cfad8e;
+  --line: #66483a;
+  --gold: #ffce7b;
+  --panel: #33231e;
+  font: 15px system-ui, sans-serif;
+  background: #211713;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 620px; }
+button {
+  font: inherit;
+  color: inherit;
+  background: #473128;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--gold); }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, canvas:focus-visible { outline: 2px solid #ffe7a1; outline-offset: -3px; }
+button[aria-pressed="true"] { border-color: var(--gold); background: #5b4030; }
+kbd {
+  font: 11px system-ui, sans-serif;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 4px;
+  opacity: .75;
+}
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; }
+.garden { max-width: 1220px; margin: auto; padding: 16px 16px 12px; }
+.mast, .brand, .stats, .calendar, .footer, .section-head {
+  display: flex;
+  align-items: center;
+}
+.mast { gap: 18px; padding: 0 0 13px; min-height: 70px; }
+.brand { gap: 13px; margin-right: auto; }
+.seal {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #ae8052;
+  color: var(--gold);
+  background: #483029;
+  font: 32px Georgia, serif;
+}
+h1 { font-size: clamp(24px, 3vw, 38px); line-height: 1.04; }
+.eyebrow { font-size: 10px; letter-spacing: .15em; font-weight: 800; color: var(--faint); }
+.stats { gap: 9px; }
+.stats > div { min-width: 79px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.stats span { display: block; font-size: 9px; letter-spacing: .15em; color: var(--faint); }
+.stats strong { display: block; color: var(--gold); font-size: 20px; }
+#mute { font-size: 12px; }
+.calendar {
+  gap: 24px;
+  min-height: 63px;
+  padding: 8px 16px;
+  margin-bottom: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.calendar > div:first-child { min-width: 160px; }
+.calendar h2 { font-size: 22px; }
+#dates, #next { display: flex; align-items: center; gap: 5px; }
+#dates { flex: 1; }
+.date { display: grid; place-items: center; flex: 1; max-width: 62px; height: 34px; border: 1px solid #765443; border-radius: 5px; color: #ecd1af; font-size: 14px; }
+.date.past { background: #473a2b; color: #d9bb95; }
+.date.today { background: var(--season); color: #211713; border-color: var(--season); font-weight: 900; }
+#next { border-left: 1px solid var(--line); padding-left: 16px; color: var(--next); }
+#next strong { margin-right: 6px; font: 19px Georgia, serif; }
+#next .date { width: 24px; height: 26px; font-size: 11px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 283px; gap: 10px; }
+.field { position: relative; border: 1px solid #9e7051; border-radius: 13px; overflow: hidden; background: #d79e71; }
+canvas { display: block; width: 100%; height: 100%; min-height: 540px; touch-action: none; }
+.field-label, #well {
+  position: absolute;
+  top: 14px;
+  background: #33251e;
+  border: 1px solid #956a4c;
+  border-radius: 7px;
+  color: var(--ink);
+}
+.field-label { left: 14px; padding: 7px 10px; display: grid; gap: 2px; font-size: 12px; pointer-events: none; }
+.field-label i { color: #8ed2d6; font-style: normal; }
+.field-label b { color: var(--faint); margin: 0 3px; }
+#well { right: 14px; font-size: 13px; }
+#well small { margin-left: 4px; color: var(--gold); }
+.shelf { display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.shelf section { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
+.section-head { justify-content: space-between; margin-bottom: 9px; }
+.section-head h2 { font-size: 23px; }
+.seed-row { display: grid; grid-template-columns: 1fr 48px; gap: 5px; margin-top: 5px; }
+.packet { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 6px; min-height: 49px; padding: 4px 7px; text-align: left; }
+.packet strong { display: block; font-size: 13px; }
+.packet small { display: block; font-size: 10px; color: #ead0af; }
+.packet img { width: 30px; height: 33px; }
+.packet b { color: var(--gold); }
+.buy { font-size: 12px; padding: 4px; }
+#basket { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 4px 0 10px; }
+.produce { text-align: center; padding: 4px 0; background: #442c24; border: 1px solid #674638; border-radius: 6px; }
+.produce img { display: block; width: 34px; height: 34px; margin: auto; }
+.produce strong { font-size: 15px; }
+#sell { width: 100%; color: var(--gold); }
+.footer { gap: 12px; min-height: 72px; }
+#tools { display: flex; gap: 5px; }
+#tools button { font-size: 13px; white-space: nowrap; }
+#tools kbd { margin-right: 5px; }
+.journal { flex: 1; padding-left: 10px; border-left: 1px solid var(--line); }
+.journal p { font-size: 13px; line-height: 1.25; margin-top: 2px; }
+#end-day, #primary { background: var(--gold); color: #2d1c16; border-color: #ffdf9e; font-weight: 800; }
+#end-day { white-space: nowrap; }
+#end-day kbd { margin-left: 5px; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #21171373; padding: 18px; }
+.overlay[hidden] { display: none; }
+.card { width: min(450px, 100%); padding: 23px 27px; text-align: center; border: 1px solid #d6a66d; outline: 1px solid #6d4833; outline-offset: -6px; border-radius: 13px; background: #322219f7; box-shadow: 0 12px 40px #24130c80; }
+.card h2 { color: #ffe4ad; font-size: clamp(31px, 4vw, 49px); line-height: 1; margin: 7px 0 13px; }
+.card p { color: #f1d6b4; line-height: 1.5; margin: 8px 0; }
+.card .steps { display: grid; gap: 3px; font-size: 13px; padding: 9px 0; }
+.card #primary { margin-top: 10px; min-width: 144px; }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.results div { padding: 9px 3px; background: #473126; border-radius: 7px; }
+.results strong { display: block; color: var(--gold); font-size: 21px; }
+.results span { font-size: 11px; color: #ebcaaa; }
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 220px; }
+  .calendar { gap: 10px; }
+  #next .date { width: 16px; }
+  .packet strong { font-size: 11px; }
+  .packet { grid-template-columns: 24px 1fr auto; gap: 3px; }
+  .packet img { width: 24px; }
+  .footer { flex-wrap: wrap; padding-top: 8px; }
+}
